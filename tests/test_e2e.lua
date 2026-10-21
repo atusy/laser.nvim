@@ -82,6 +82,21 @@ T["typing in Insert mode opens the menu with the attached client's items"] = fun
   expect.equality(menu_labels(), { "baz" })
 end
 
+T["get_selected returns the selected candidate's completion item"] = function()
+  child.lua([[FAKE.start({ items = { { label = "bar", detail = "d" }, { label = "baz" } } })]])
+  expect.equality(child.lua_get([[LASER.get_selected()]]), vim.NIL)
+  type_keys("ib")
+  wait_menu_items(2)
+  expect.equality(child.lua_get([[LASER.get_selected()]]), vim.NIL)
+
+  type_keys("<C-n>")
+  local item = child.lua_get([[LASER.get_selected()]])
+  expect.equality({ item.label, item.detail }, { "bar", "d" })
+
+  type_keys("<Esc>")
+  expect.equality(child.lua_get([[LASER.get_selected()]]), vim.NIL)
+end
+
 T["commit characters opt in confirms the selected item before typing"] = function()
   child.lua([[
     OPTIONS = { enable_commit_characters = true }

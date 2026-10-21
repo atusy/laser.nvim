@@ -135,6 +135,11 @@ laser.toggle_preview()                                *laser.toggle_preview()*
 laser.visible()                                              *laser.visible()*
     Whether the menu is open.
 
+laser.get_selected()                                    *laser.get_selected()*
+    The LSP `CompletionItem` of the selected candidate, or `nil` while the
+    menu is closed or what you typed is selected. Like |laser.visible()|, it
+    is safe to call from |:map-<expr>| mappings.
+
 ==============================================================================
 4. OPTIONS                                                     *laser-options*
 

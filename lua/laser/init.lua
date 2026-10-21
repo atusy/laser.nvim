@@ -168,6 +168,17 @@ M.toggle_preview = action("toggle_preview")
 ---@type fun(): boolean
 M.visible = action("visible")
 
+---The LSP completion item of the selected candidate; nil while the menu is
+---closed or the typed input is selected.
+---@return lsp.CompletionItem?
+function M.get_selected()
+  if not menu or not menu.visible() then
+    return nil
+  end
+  local candidate = menu.items()[menu.selected()]
+  return candidate and candidate.user_data.laser.item
+end
+
 ---Start or update completion at the current cursor. Options belong to this
 ---call and apply to results already received. No setup is required.
 ---@param opts? laser.CompleteOpts
