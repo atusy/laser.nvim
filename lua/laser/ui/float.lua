@@ -428,7 +428,7 @@ function M.new(opts)
     if mode == "c" then
       -- nvim__redraw is experimental; :redraw also repaints, less precisely.
       if vim.api.nvim__redraw then
-        vim.api.nvim__redraw({ flush = true })
+        vim.api.nvim__redraw({ flush = true, cursor = true })
       else
         vim.cmd.redraw()
       end
